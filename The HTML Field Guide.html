@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The HTML Field Guide</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f2f4f7;
+      --card: #fff;
+      --ink: #14213d;
+      --mute: #5b667a;
+      --line: #d5dae3;
+      --acc: #e34c26;
+      --code: #101a30;
+      --codeink: #e8ecf5;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    :root:not([data-theme="light"]) {}
+
+    @media(prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0e1526;
+        --card: #16203a;
+        --ink: #e8ecf5;
+        --mute: #9aa6bd;
+        --line: #2a3757;
+        --code: #0a1020
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0e1526;
+      --card: #16203a;
+      --ink: #e8ecf5;
+      --mute: #9aa6bd;
+      --line: #2a3757;
+      --code: #0a1020
+    }
+
+    html {
+      scroll-padding-top: 70px
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.65 "IBM Plex Sans", system-ui, sans-serif
+    }
+
+    code,
+    pre,
+    .mono {
+      font-family: "IBM Plex Mono", ui-monospace, monospace
+    }
+
+    nav {
+      position: sticky;
+      top: env(safe-area-inset-top, 0px);
+      z-index: 5;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      gap: 18px;
+      padding: 12px 20px;
+      overflow-x: auto;
+      white-space: nowrap
+    }
+
+    nav a {
+      color: var(--mute);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      color: var(--acc);
+      outline: none
+    }
+
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px 80px
+    }
+
+    .hero {
+      padding: 64px 0 40px
+    }
+
+    .hero h1 {
+      font-size: clamp(44px, 9vw, 92px);
+      line-height: 1;
+      margin: 0 0 20px;
+      letter-spacing: -.03em
+    }
+
+    .hero h1 span {
+      font-family: "IBM Plex Mono", monospace;
+      color: var(--acc);
+      font-weight: 600
+    }
+
+    .hero p {
+      max-width: 560px;
+      color: var(--mute);
+      font-size: 19px;
+      margin: 0
+    }
+
+    .anat {
+      margin: 36px 0 0;
+      background: var(--code);
+      color: var(--codeink);
+      border-radius: 6px;
+      padding: 28px 22px;
+      overflow-x: auto;
+      font-size: clamp(15px, 3.2vw, 26px);
+      white-space: nowrap
+    }
+
+    .anat .t {
+      color: #ff8a65
+    }
+
+    .anat .a {
+      color: #7fd1ff
+    }
+
+    .anat .v {
+      color: #b5e48c
+    }
+
+    .lab {
+      display: flex;
+      font-family: "IBM Plex Mono", monospace;
+      color: #9aa6bd;
+      margin-top: 10px
+    }
+
+    .lab b {
+      font: 400 11px "IBM Plex Sans", sans-serif
+    }
+
+    .lab i {
+      flex: none;
+      font-style: normal;
+      border-top: 2px solid #3d4c73;
+      padding-top: 4px;
+      text-align: center
+    }
+
+    section {
+      padding-top: 56px
+    }
+
+    h2 {
+      font-size: 32px;
+      margin: 0 0 8px;
+      letter-spacing: -.02em
+    }
+
+    h3 {
+      margin: 28px 0 6px;
+      font-size: 19px
+    }
+
+    p {
+      max-width: 70ch
+    }
+
+    .lead {
+      color: var(--mute);
+      margin: 0 0 20px
+    }
+
+    pre {
+      background: var(--code);
+      color: var(--codeink);
+      padding: 16px 18px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 14px;
+      line-height: 1.55;
+      margin: 10px 0
+    }
+
+    :not(pre)>code {
+      background: color-mix(in srgb, var(--acc) 12%, transparent);
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: .9em
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px
+    }
+
+    .box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 18px 20px
+    }
+
+    .box h3 {
+      margin-top: 0
+    }
+
+    .box pre {
+      font-size: 13px
+    }
+
+    .tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0
+    }
+
+    input[type=search] {
+      flex: 1 1 240px;
+      padding: 10px 14px;
+      font: inherit;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--card);
+      color: var(--ink)
+    }
+
+    input:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--acc);
+      outline-offset: 2px
+    }
+
+    .chip {
+      font: 600 14px "IBM Plex Sans", sans-serif;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 20px;
+      cursor: pointer
+    }
+
+    .chip[aria-pressed=true] {
+      background: var(--acc);
+      border-color: var(--acc);
+      color: #fff
+    }
+
+    .row {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      margin-bottom: 8px
+    }
+
+    .row summary {
+      display: grid;
+      grid-template-columns: 130px 1fr auto;
+      gap: 12px;
+      padding: 12px 16px;
+      cursor: pointer;
+      align-items: baseline;
+      list-style: none
+    }
+
+    .row summary::-webkit-details-marker {
+      display: none
+    }
+
+    .row summary b {
+      color: var(--acc);
+      font-family: "IBM Plex Mono", monospace
+    }
+
+    .row small {
+      color: var(--mute);
+      font-size: 12px
+    }
+
+    .row[open] {
+      border-color: var(--acc)
+    }
+
+    .row pre {
+      margin: 0 16px 16px
+    }
+
+    #count {
+      color: var(--mute);
+      font-size: 14px;
+      margin: 0 0 10px
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      background: var(--card);
+      font-size: 15px
+    }
+
+    th,
+    td {
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      text-align: left
+    }
+
+    .scroll {
+      overflow-x: auto
+    }
+
+    .lab2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px
+    }
+
+    @media(max-width:760px) {
+      .lab2 {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .pane h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--mute)
+    }
+
+    textarea#ed,
+    textarea#kc {
+      width: 100%;
+      height: 340px;
+      background: var(--code);
+      color: var(--codeink);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 14px;
+      font: 14px/1.55 "IBM Plex Mono", monospace;
+      resize: vertical;
+      tab-size: 2
+    }
+
+    iframe#pv,
+    iframe#kp {
+      width: 100%;
+      height: 340px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 6px
+    }
+
+    .btn {
+      font: 600 14px "IBM Plex Sans", sans-serif;
+      padding: 9px 16px;
+      border: 1px solid var(--acc);
+      background: var(--acc);
+      color: #fff;
+      border-radius: 6px;
+      cursor: pointer
+    }
+
+    .btn.alt {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--line)
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--acc);
+      outline-offset: 2px
+    }
+
+    .chip.done::before {
+      content: "✓ "
+    }
+
+    .task {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-top: 14px
+    }
+
+    .task h3 {
+      margin: 0 0 4px
+    }
+
+    #res {
+      margin: 10px 0 0;
+      font-weight: 600
+    }
+
+    #res.ok {
+      color: #1f9d55
+    }
+
+    #res.no {
+      color: var(--acc)
+    }
+
+    .try {
+      margin: 0 16px 16px
+    }
+
+    #kc {
+      height: 240px
+    }
+
+    .f label {
+      display: block;
+      font-weight: 600;
+      margin: 12px 0 4px
+    }
+
+    .f input,
+    .f textarea {
+      width: 100%;
+      padding: 9px 12px;
+      font: inherit;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--card);
+      color: var(--ink)
+    }
+
+    .f input:focus-visible,
+    .f textarea:focus-visible {
+      outline: 2px solid var(--acc);
+      outline-offset: 2px
+    }
+
+    .pick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px
+    }
+
+    .sw,
+    .em {
+      border: 3px solid transparent;
+      cursor: pointer;
+      background: var(--card)
+    }
+
+    .sw {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%
+    }
+
+    .em {
+      font-size: 24px;
+      line-height: 1;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border-color: var(--line)
+    }
+
+    .sw[aria-pressed=true],
+    .em[aria-pressed=true] {
+      border-color: var(--acc)
+    }
+
+    .sw:focus-visible,
+    .em:focus-visible {
+      outline: 2px solid var(--acc);
+      outline-offset: 2px
+    }
+
+    .demo {
+      background: #fff;
+      color: #111;
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-top: 8px
+    }
+
+    #km {
+      font-weight: 600;
+      margin: 6px 0 0
+    }
+
+    footer {
+      color: var(--mute);
+      font-size: 14px;
+      padding-top: 56px
+    }
+
+    @media(max-width:560px) {
+      .row summary {
+        grid-template-columns: 100px 1fr
+      }
+
+      .row small {
+        display: none
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav aria-label="Sections"><a href="#kids">Start here</a><a href="#basics">Basics</a><a
+      href="#structure">Structure</a><a href="#tags">Tag reference</a><a href="#special">Special tags</a><a
+      href="#practice">Practice</a><a href="#attrs">Attributes</a><a href="#entities">Entities</a><a href="#rules">Good
+      habits</a><a href="https://claude.ai/artifact/2nw2HnYS3pnH6TncmxEau1" target="_blank" rel="noopener">VS Code
+      guide</a></nav>
+  <main>
+    <header class="hero">
+      <h1>The <span>&lt;html&gt;</span> field guide</h1>
+      <p>HTML is the language that gives every web page its structure. This guide covers how it works, every common tag,
+        and the special tags that behave differently from the rest.</p>
+      <div class="anat" aria-label="Anatomy of an HTML element"><span class="t">&lt;a</span> <span
+          class="a">href</span>=<span class="v">"/about"</span><span class="t">&gt;</span>About us<span
+          class="t">&lt;/a&gt;</span>
+        <div class="lab"><i style="width:3ch"><b>tag</b></i><i style="width:14ch"><b>attribute</b></i><i
+            style="width:8ch"><b>content</b></i><i style="width:4ch"><b>close</b></i></div>
+      </div>
+    </header>
+
+    <section id="kids">
+      <h2>Start here: HTML made easy</h2>
+      <p class="lead">A web page is just words and pictures with labels stuck on them. The labels are called tags. The
+        computer reads the labels and knows what to show. No experience needed, and you can be any age.</p>
+      <div class="grid">
+        <div class="box">
+          <h3>Tags are labels</h3>
+          <p>Picture a toy box with a label that says "cars". A tag is a label for a piece of text. The first tag opens
+            the box. The second one, with a slash, closes it.</p>
+          <pre>&lt;p&gt;I like cars&lt;/p&gt;</pre>
+        </div>
+        <div class="box">
+          <h3>A page is like a body</h3>
+          <p>The <code>head</code> is the brain. It holds the page's name and other secrets. The <code>body</code> is
+            everything you can see and touch.</p>
+        </div>
+        <div class="box">
+          <h3>Boxes inside boxes</h3>
+          <p>Tags can sit inside other tags, like a small box in a big box. Always close the small box first.</p>
+          <pre>&lt;body&gt;
+  &lt;p&gt;Hi!&lt;/p&gt;
+&lt;/body&gt;</pre>
+        </div>
+      </div>
+      <h3>Tag decoder: tap a tag</h3>
+      <div class="tools" id="kt" role="group" aria-label="Tags to explore"></div>
+      <div class="task" id="kd"></div>
+      <h3>Build your own web page</h3>
+      <p class="lead">Fill in the boxes. Your page appears on the right and the code appears underneath. You don't need
+        to type any code.</p>
+      <div class="lab2">
+        <div class="pane f">
+          <label for="b1">Page title</label><input id="b1" value="My Awesome Page">
+          <label for="b2">About me</label><textarea id="b2" rows="3">Hi! I love learning new things.</textarea>
+          <label for="b3">Favourite things (separate with commas)</label><input id="b3" value="pizza, dogs, football">
+          <label for="b4">Link name</label><input id="b4" value="Visit my school">
+          <label for="b5">Link address</label><input id="b5" value="https://example.com">
+          <label id="lc">Background colour</label>
+          <div class="pick" id="bc" role="group" aria-labelledby="lc"></div>
+          <label id="le">Pick a picture</label>
+          <div class="pick" id="be" role="group" aria-labelledby="le"></div>
+        </div>
+        <div class="pane">
+          <h3>Your page</h3><iframe id="kp" sandbox="allow-popups" title="Your page preview"></iframe>
+        </div>
+      </div>
+      <h3>Your page's code</h3>
+      <textarea id="kc" readonly spellcheck="false" aria-label="Generated HTML code"></textarea>
+      <div class="tools"><button class="btn" id="kcopy">Copy code</button><button class="btn alt" id="kedit">Edit it in
+          the practice area</button></div>
+      <p id="km" aria-live="polite"></p>
+      <p class="lead">To keep your page, paste the code into a text file and save it as <code>mypage.html</code>.
+        Double-click the file and it opens in your browser.</p>
+      <div class="task">
+        <h3>Next: write HTML like a pro</h3>
+        <p style="margin:0 0 10px">Most people write HTML in VS Code, a free editor. Learn how to use it and every
+          keyboard shortcut that makes typing code faster.</p><a class="btn"
+          href="https://claude.ai/artifact/2nw2HnYS3pnH6TncmxEau1" target="_blank" rel="noopener"
+          style="display:inline-block;text-decoration:none">Open the VS Code guide</a>
+      </div>
+    </section>
+
+    <section id="basics">
+      <h2>Basics</h2>
+      <p class="lead">HTML stands for HyperText Markup Language. It describes what content is (a heading, a link, a
+        list), not how it looks. CSS handles looks; JavaScript handles behavior.</p>
+      <div class="grid">
+        <div class="box">
+          <h3>Element</h3>
+          <p>A start tag, content, and an end tag make one element.</p>
+          <pre>&lt;p&gt;Hello&lt;/p&gt;</pre>
+        </div>
+        <div class="box">
+          <h3>Attribute</h3>
+          <p>Extra settings written inside the start tag as name="value".</p>
+          <pre>&lt;img src="cat.jpg" alt="A cat"&gt;</pre>
+        </div>
+        <div class="box">
+          <h3>Nesting</h3>
+          <p>Elements go inside other elements. Close the inner one first.</p>
+          <pre>&lt;p&gt;Some &lt;em&gt;stress&lt;/em&gt;&lt;/p&gt;</pre>
+        </div>
+        <div class="box">
+          <h3>Void elements</h3>
+          <p>Some tags have no content and no end tag, like <code>br</code>, <code>img</code>, <code>input</code>,
+            <code>hr</code>, <code>meta</code>, <code>link</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="structure">
+      <h2>Page structure</h2>
+      <p class="lead">Every page follows the same skeleton.</p>
+      <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Page title&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;header&gt;Logo and navigation&lt;/header&gt;
+    &lt;main&gt;
+      &lt;article&gt;&lt;h1&gt;Headline&lt;/h1&gt;&lt;p&gt;Text&lt;/p&gt;&lt;/article&gt;
+      &lt;aside&gt;Related links&lt;/aside&gt;
+    &lt;/main&gt;
+    &lt;footer&gt;Copyright&lt;/footer&gt;
+    &lt;script src="app.js"&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre>
+      <p><code>head</code> holds information about the page. <code>body</code> holds what people see.</p>
+    </section>
+
+    <section id="tags">
+      <h2>Tag reference</h2>
+      <p class="lead">Search or filter, then open a tag to see an example.</p>
+      <div class="tools"><input type="search" id="q" placeholder="Search tags, e.g. table, link, form"
+          aria-label="Search tags"></div>
+      <div class="tools" id="chips"></div>
+      <p id="count" aria-live="polite"></p>
+      <div id="list"></div>
+    </section>
+
+    <section id="special">
+      <h2>Special tags</h2>
+      <p class="lead">These tags do more than mark up text. They change how the browser reads the page.</p>
+      <div class="grid">
+        <div class="box">
+          <h3>Doctype</h3>
+          <p>Not a tag, but a declaration. It puts the browser in standards mode. Always the first line.</p>
+          <pre>&lt;!DOCTYPE html&gt;</pre>
+        </div>
+        <div class="box">
+          <h3>Comments</h3>
+          <p>Ignored by the browser. Useful for notes.</p>
+          <pre>&lt;!-- TODO: add footer --&gt;</pre>
+        </div>
+        <div class="box">
+          <h3>meta</h3>
+          <p>Describes the page: encoding, mobile scaling, search snippet, social previews.</p>
+          <pre>&lt;meta name="description" content="..."&gt;
+&lt;meta property="og:title" content="..."&gt;</pre>
+        </div>
+        <div class="box">
+          <h3>link</h3>
+          <p>Connects outside resources: styles, icons, preloaded fonts.</p>
+          <pre>&lt;link rel="icon" href="/fav.png"&gt;
+&lt;link rel="preload" href="f.woff2" as="font"&gt;</pre>
+        </div>
+        <div class="box">
+          <h3>script and noscript</h3>
+          <p><code>script</code> runs code. Use <code>defer</code> to run after parsing. <code>noscript</code> shows
+            fallback content when JavaScript is off.</p>
+          <pre>&lt;script src="a.js" defer&gt;&lt;/script&gt;
+&lt;noscript&gt;Please enable JS&lt;/noscript&gt;</pre>
+        </div>
+        <div class="box">
+          <h3>template and slot</h3>
+          <p>Content in <code>template</code> is inert until JavaScript clones it. <code>slot</code> marks a placeholder
+            inside a web component.</p>
+          <pre>&lt;template id="card"&gt;&lt;li&gt;&lt;slot&gt;&lt;/slot&gt;&lt;/li&gt;&lt;/template&gt;</pre>
+        </div>
+        <div class="box">
+          <h3>Custom elements</h3>
+          <p>Any name with a hyphen is reserved for your own components, defined in JavaScript.</p>
+          <pre>&lt;user-card name="Ada"&gt;&lt;/user-card&gt;</pre>
+        </div>
+        <div class="box">
+          <h3>details and dialog</h3>
+          <p>Built-in interactivity with no JavaScript: a toggle and a modal box.</p>
+          <pre>&lt;details&gt;&lt;summary&gt;More&lt;/summary&gt;Hidden text&lt;/details&gt;
+&lt;dialog open&gt;Hello&lt;/dialog&gt;</pre>
+        </div>
+        <div class="box">
+          <h3>iframe, embed, object</h3>
+          <p>Show another page or plugin inside yours. Add <code>sandbox</code> to restrict what an iframe can do.</p>
+          <pre>&lt;iframe src="https://example.com" title="Demo"&gt;&lt;/iframe&gt;</pre>
+        </div>
+        <div class="box">
+          <h3>svg and math</h3>
+          <p>Foreign content. Drawing and equations live inside HTML using their own tag sets.</p>
+          <pre>&lt;svg width="40" height="40"&gt;&lt;circle cx="20" cy="20" r="18"/&gt;&lt;/svg&gt;</pre>
+        </div>
+        <div class="box">
+          <h3>base</h3>
+          <p>Sets the root address for all relative links. Only one per page, inside <code>head</code>.</p>
+          <pre>&lt;base href="https://site.com/"&gt;</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="practice">
+      <h2>Practice</h2>
+      <p class="lead">Write HTML on the left and see the result on the right as you type. Pick a challenge to get a task
+        and check your answer. You can also press "Try in editor" on any tag above.</p>
+      <div class="tools" id="chs" role="group" aria-label="Challenges"></div>
+      <div class="task" id="task"></div>
+      <div class="lab2">
+        <div class="pane">
+          <h3>Your code</h3><textarea id="ed" spellcheck="false" aria-label="HTML editor"></textarea>
+        </div>
+        <div class="pane">
+          <h3>Live result</h3><iframe id="pv" sandbox="allow-popups" title="Live preview"></iframe>
+        </div>
+      </div>
+      <div class="tools"><button class="btn" id="chk">Check my answer</button><button class="btn alt" id="rst">Reset
+          code</button><button class="btn alt" id="clr">Clear</button></div>
+      <p id="res" aria-live="polite"></p>
+    </section>
+
+    <section id="attrs">
+      <h2>Attributes worth knowing</h2>
+      <h3>Global attributes (work on any tag)</h3>
+      <div class="scroll">
+        <table>
+          <tr>
+            <th>Attribute</th>
+            <th>What it does</th>
+          </tr>
+          <tr>
+            <td><code>id</code></td>
+            <td>Unique name for one element</td>
+          </tr>
+          <tr>
+            <td><code>class</code></td>
+            <td>Group name for styling</td>
+          </tr>
+          <tr>
+            <td><code>style</code></td>
+            <td>Inline CSS</td>
+          </tr>
+          <tr>
+            <td><code>title</code></td>
+            <td>Tooltip text</td>
+          </tr>
+          <tr>
+            <td><code>lang</code></td>
+            <td>Language of the content</td>
+          </tr>
+          <tr>
+            <td><code>hidden</code></td>
+            <td>Hides the element</td>
+          </tr>
+          <tr>
+            <td><code>tabindex</code></td>
+            <td>Controls keyboard focus order</td>
+          </tr>
+          <tr>
+            <td><code>contenteditable</code></td>
+            <td>Lets the visitor edit the text</td>
+          </tr>
+          <tr>
+            <td><code>data-*</code></td>
+            <td>Your own custom data, like <code>data-price="9"</code></td>
+          </tr>
+          <tr>
+            <td><code>aria-*</code> and <code>role</code></td>
+            <td>Extra info for screen readers</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <section id="entities">
+      <h2>Character entities</h2>
+      <p class="lead">Special characters are written as entities so they are not mistaken for tags.</p>
+      <div class="scroll">
+        <table>
+          <tr>
+            <th>Write</th>
+            <th>Shows</th>
+            <th>Meaning</th>
+          </tr>
+          <tr>
+            <td><code>&amp;lt;</code></td>
+            <td>&lt;</td>
+            <td>Less than</td>
+          </tr>
+          <tr>
+            <td><code>&amp;gt;</code></td>
+            <td>&gt;</td>
+            <td>Greater than</td>
+          </tr>
+          <tr>
+            <td><code>&amp;amp;</code></td>
+            <td>&amp;</td>
+            <td>Ampersand</td>
+          </tr>
+          <tr>
+            <td><code>&amp;quot;</code></td>
+            <td>"</td>
+            <td>Quote</td>
+          </tr>
+          <tr>
+            <td><code>&amp;nbsp;</code></td>
+            <td>(space)</td>
+            <td>Non-breaking space</td>
+          </tr>
+          <tr>
+            <td><code>&amp;copy;</code></td>
+            <td>©</td>
+            <td>Copyright</td>
+          </tr>
+          <tr>
+            <td><code>&amp;euro;</code></td>
+            <td>€</td>
+            <td>Euro sign</td>
+          </tr>
+          <tr>
+            <td><code>&amp;#128512;</code></td>
+            <td>😀</td>
+            <td>Any Unicode code point</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <section id="rules">
+      <h2>Good habits</h2>
+      <div class="grid">
+        <div class="box">
+          <h3>Use meaning, not looks</h3>
+          <p>Pick <code>h1</code> to <code>h6</code> for hierarchy and <code>button</code> for actions. Style with CSS.
+          </p>
+        </div>
+        <div class="box">
+          <h3>Always write alt text</h3>
+          <p>Every <code>img</code> needs an <code>alt</code>. Use an empty one for decoration.</p>
+        </div>
+        <div class="box">
+          <h3>One h1 per page</h3>
+          <p>Then step down in order: h2, h3. Do not skip levels.</p>
+        </div>
+        <div class="box">
+          <h3>Label your inputs</h3>
+          <p>Connect each <code>label</code> to its field with <code>for</code> and <code>id</code>.</p>
+        </div>
+        <div class="box">
+          <h3>Validate</h3>
+          <p>Run pages through the W3C validator to catch unclosed or misplaced tags.</p>
+        </div>
+        <div class="box">
+          <h3>Avoid retired tags</h3>
+          <p><code>font</code>, <code>center</code>, <code>marquee</code>, <code>blink</code> and <code>frame</code> are
+            obsolete.</p>
+        </div>
+      </div>
+    </section>
+    <footer>The HTML Field Guide. Tag list follows the WHATWG HTML Living Standard.</footer>
+  </main>
+
+  <script>
+    const D = `html|Structure|Root element of the page.|<html lang="en">…</html>
+head|Structure|Container for page information.|<head><title>Hi</title></head>
+body|Structure|Everything visible on the page.|<body>…</body>
+title|Structure|Page title in tab and search results.|<title>My page</title>
+header|Structure|Intro or navigation area.|<header><h1>Site</h1></header>
+nav|Structure|Block of navigation links.|<nav><a href="/">Home</a></nav>
+main|Structure|Main content, once per page.|<main>…</main>
+section|Structure|Thematic group of content.|<section><h2>News</h2></section>
+article|Structure|Self-contained piece, like a post.|<article>…</article>
+aside|Structure|Side content related to the main.|<aside>Tip</aside>
+footer|Structure|Closing area of a page or section.|<footer>© 2026</footer>
+div|Structure|Generic block container.|<div class="box">…</div>
+span|Text|Generic inline container.|<span class="hl">word</span>
+h1-h6|Text|Six levels of headings.|<h2>Chapter</h2>
+p|Text|A paragraph.|<p>Some text.</p>
+br|Text|Line break (void).|Line one<br>Line two
+hr|Text|Thematic break line (void).|<hr>
+strong|Text|Strong importance, shown bold.|<strong>Warning</strong>
+em|Text|Stress emphasis, shown italic.|<em>really</em>
+b|Text|Bold with no extra importance.|<b>Keyword</b>
+i|Text|Alternate voice, shown italic.|<i>Latin term</i>
+u|Text|Unarticulated annotation, underlined.|<u>misspelt</u>
+s|Text|Text no longer relevant, struck through.|<s>$20</s> $15
+mark|Text|Highlighted text.|<mark>found</mark>
+small|Text|Fine print.|<small>Terms apply</small>
+sub|Text|Subscript.|H<sub>2</sub>O
+sup|Text|Superscript.|E = mc<sup>2</sup>
+del|Text|Deleted text.|<del>old</del>
+ins|Text|Inserted text.|<ins>new</ins>
+blockquote|Text|Long quotation.|<blockquote cite="url">…</blockquote>
+q|Text|Short inline quote.|<q>To be</q>
+cite|Text|Title of a creative work.|<cite>Hamlet</cite>
+abbr|Text|Abbreviation with a tooltip.|<abbr title="HyperText">HTML</abbr>
+time|Text|A date or time machine-readable.|<time datetime="2026-09-29">Today</time>
+address|Text|Contact information.|<address>hi@site.com</address>
+code|Text|Inline code.|<code>let x = 1</code>
+pre|Text|Preformatted text keeping spaces.|<pre>a   b</pre>
+kbd|Text|Keyboard input.|Press <kbd>Ctrl</kbd>+<kbd>C</kbd>
+samp|Text|Sample program output.|<samp>Error 404</samp>
+var|Text|A variable name.|<var>x</var> + 1
+wbr|Text|Optional word-break point.|super<wbr>cali
+a|Links|Hyperlink to a page, file or spot.|<a href="https://example.com" target="_blank" rel="noopener">Go</a>
+ul|Lists|Bulleted list.|<ul><li>One</li><li>Two</li></ul>
+ol|Lists|Numbered list.|<ol start="3"><li>Third</li></ol>
+li|Lists|List item.|<li>Item</li>
+dl|Lists|Description list of terms and details.|<dl><dt>HTML</dt><dd>Markup</dd></dl>
+img|Media|Image (void).|<img src="a.jpg" alt="Alt" width="300">
+picture|Media|Image with multiple sources.|<picture><source srcset="a.webp"><img src="a.jpg" alt=""></picture>
+figure|Media|Self-contained media with caption.|<figure><img src="a.jpg" alt=""><figcaption>Cap</figcaption></figure>
+audio|Media|Sound player.|<audio src="a.mp3" controls></audio>
+video|Media|Video player.|<video src="a.mp4" controls></video>
+source|Media|Alternative media file (void).|<source src="a.webm" type="video/webm">
+track|Media|Subtitles for media (void).|<track kind="subtitles" src="en.vtt" srclang="en">
+canvas|Media|Scriptable drawing surface.|<canvas id="c" width="200" height="100"></canvas>
+map|Media|Clickable image regions with area.|<map name="m"><area shape="rect" coords="0,0,50,50" href="/a"></map>
+table|Tables|Data in rows and columns.|<table><tr><th>Name</th></tr><tr><td>Ada</td></tr></table>
+tr|Tables|Table row.|<tr><td>A</td><td>B</td></tr>
+th|Tables|Header cell.|<th scope="col">Name</th>
+td|Tables|Data cell.|<td colspan="2">Wide</td>
+thead|Tables|Header group of rows.|<thead>…</thead>
+tbody|Tables|Body group of rows.|<tbody>…</tbody>
+tfoot|Tables|Footer group of rows.|<tfoot>…</tfoot>
+caption|Tables|Table title.|<caption>Sales</caption>
+colgroup|Tables|Group of columns for styling.|<colgroup><col span="2"></colgroup>
+form|Forms|Collects and sends user input.|<form action="/send" method="post">…</form>
+input|Forms|Field. Many types (void).|<input type="email" name="e" required>
+label|Forms|Caption tied to a field.|<label for="e">Email</label>
+button|Forms|Clickable button.|<button type="submit">Send</button>
+textarea|Forms|Multi-line text box.|<textarea rows="4"></textarea>
+select|Forms|Drop-down menu.|<select><option>A</option></select>
+option|Forms|Choice inside select.|<option value="1">One</option>
+optgroup|Forms|Group of options.|<optgroup label="Fruit">…</optgroup>
+datalist|Forms|Suggestions for an input.|<datalist id="d"><option value="Red"></datalist>
+fieldset|Forms|Groups related controls.|<fieldset><legend>Size</legend>…</fieldset>
+legend|Forms|Caption for a fieldset.|<legend>Options</legend>
+output|Forms|Result of a calculation.|<output name="r">0</output>
+progress|Forms|Progress bar.|<progress value="40" max="100"></progress>
+meter|Forms|Value in a known range.|<meter value="0.6"></meter>
+meta|Special|Page metadata (void).|<meta charset="utf-8">
+link|Special|External resource link (void).|<link rel="stylesheet" href="s.css">
+style|Special|Embedded CSS.|<style>p{color:red}</style>
+script|Special|Runs JavaScript.|\x3cscript src="a.js" defer>\x3c/script>
+noscript|Special|Fallback when JS is off.|<noscript>Enable JS</noscript>
+template|Special|Inert reusable markup.|<template><li>…</li></template>
+slot|Special|Web component placeholder.|<slot name="title"></slot>
+base|Special|Base URL for links (void).|<base href="/">
+iframe|Special|Embedded page.|<iframe src="/x" title="X"></iframe>
+details|Special|Expandable disclosure.|<details><summary>More</summary>Text</details>
+summary|Special|Visible label of details.|<summary>Click me</summary>
+dialog|Special|Modal or popup box.|<dialog open>Hi</dialog>
+svg|Special|Vector graphics.|<svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="4"/></svg>
+math|Special|MathML equations.|<math><mfrac><mn>1</mn><mn>2</mn></mfrac></math>
+ruby|Special|Pronunciation notes for East Asian text.|<ruby>漢<rt>kan</rt></ruby>
+bdi|Special|Isolates text of unknown direction.|<bdi>مرحبا</bdi>
+bdo|Special|Overrides text direction.|<bdo dir="rtl">abc</bdo>`.split("\n").map(l => { const p = l.split("|"); return { t: p[0], c: p[1], d: p[2], e: p[3] } });
+    const cats = ["All", ...new Set(D.map(x => x.c))]; let cat = "All";
+    const chips = document.getElementById("chips"), list = document.getElementById("list"), q = document.getElementById("q"), count = document.getElementById("count");
+    const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    cats.forEach(c => { const b = document.createElement("button"); b.className = "chip"; b.textContent = c; b.setAttribute("aria-pressed", c === "All"); b.onclick = () => { cat = c;[...chips.children].forEach(x => x.setAttribute("aria-pressed", x === b)); draw() }; chips.appendChild(b) });
+    function draw() {
+      const s = q.value.trim().toLowerCase(); const r = D.filter(x => (cat === "All" || x.c === cat) && (!s || x.t.includes(s) || x.d.toLowerCase().includes(s) || x.c.toLowerCase().includes(s)));
+      count.textContent = r.length + " of " + D.length + " tags";
+      list.innerHTML = r.map(x => `<details class="row"><summary><b>${x.t === "h1-h6" ? "&lt;h1&gt;–&lt;h6&gt;" : "&lt;" + x.t + "&gt;"}</b><span>${x.d}</span><small>${x.c}</small></summary><pre>${esc(x.e)}</pre><button class="btn alt try" data-i="${D.indexOf(x)}">Try in editor</button></details>`).join("") || "<p>No tags match. Try a shorter word.</p>"
+    }
+    q.oninput = draw; draw();
+    const ed = document.getElementById("ed"), pv = document.getElementById("pv"), res = document.getElementById("res"), chs = document.getElementById("chs"), task = document.getElementById("task");
+    const T = (e, s) => e && e.textContent.trim().length > 0;
+    const CH = [
+      { n: "Sandbox", task: "Free play. Edit anything and watch the result change.", start: "<h1>Hello, HTML</h1>\n<p>Change me, then add more tags.</p>\n", ok: () => true, hint: "" },
+      { n: "Heading and text", task: "Add an h1 heading and a p paragraph, both with some text.", start: "\x3c!-- write your code here -->\n", ok: d => T(d.querySelector("h1")) && T(d.querySelector("p")), hint: "You need both <h1>…</h1> and <p>…</p> with words inside." },
+      { n: "Make a link", task: "Add a link (a tag) that goes to a web address starting with https and has link text.", start: "<p>Visit my favourite site: </p>\n", ok: d => T(d.querySelector('a[href^="https"]')), hint: 'Try <a href="https://example.com">Example</a>.' },
+      { n: "Image with alt", task: "Add an img with a src and a non-empty alt description.", start: "\x3c!-- images need src and alt -->\n", ok: d => { const i = d.querySelector("img[src]"); return i && (i.getAttribute("alt") || "").trim() }, hint: 'Try <img src="cat.jpg" alt="A grey cat">. The alt text is required.' },
+      { n: "Bulleted list", task: "Build an unordered list with at least three items.", start: "<h2>Shopping</h2>\n", ok: d => d.querySelectorAll("ul>li").length >= 3, hint: "Put three <li> items inside a <ul>." },
+      { n: "Table", task: "Make a table with at least two rows and two cells in every row.", start: "<table>\n  \n</table>\n", ok: d => { const r = [...d.querySelectorAll("tr")]; return r.length >= 2 && r.every(x => x.children.length >= 2) }, hint: "Each <tr> needs two <td> or <th> cells." },
+      { n: "Form", task: "Build a form with a label linked to an input (for and id must match) and a button.", start: "<form>\n  \n</form>\n", ok: d => d.querySelector("form") && [...d.querySelectorAll("label[for]")].some(l => d.getElementById(l.getAttribute("for"))) && d.querySelector("button"), hint: 'Try <label for="n">Name</label><input id="n"> and add a <button>.' },
+      { n: "Page layout", task: "Use semantic tags: a header, a main and a footer, each with some text.", start: "\x3c!-- structure this page -->\n", ok: d => ["header", "main", "footer"].every(t => T(d.querySelector(t))), hint: "All three tags are needed, and none can be empty." },
+      { n: "Collapsible", task: "Create a details element with a summary and hidden text inside.", start: "", ok: d => { const x = d.querySelector("details"); return x && T(x.querySelector("summary")) && x.textContent.trim().length > (x.querySelector("summary").textContent.trim().length) }, hint: "Put <summary>Title</summary> first, then extra text inside <details>." }
+    ];
+    const go = id => document.getElementById(id).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    let cur = 0, done = new Set();
+    try { done = new Set(JSON.parse(localStorage.getItem("hg-done") || "[]")) } catch (e) { }
+    const run = () => { pv.srcdoc = '<meta charset="utf-8"><base target="_blank"><body style="font-family:sans-serif;padding:8px">' + ed.value };
+    function pick(i) {
+      cur = i; ed.value = CH[i].start; res.textContent = ""; res.className = "";
+      task.innerHTML = `<h3>${CH[i].n}</h3><p style="margin:0">${CH[i].task}</p>`;
+      [...chs.children].forEach((b, j) => b.setAttribute("aria-pressed", j === i)); run()
+    }
+    function chips2() { chs.innerHTML = ""; CH.forEach((c, i) => { const b = document.createElement("button"); b.className = "chip" + (done.has(i) ? " done" : ""); b.textContent = c.n; b.onclick = () => pick(i); chs.appendChild(b) });[...chs.children][cur].setAttribute("aria-pressed", true) }
+    document.getElementById("chk").onclick = () => {
+      const d = new DOMParser().parseFromString(ed.value, "text/html"); let ok = false; try { ok = !!CH[cur].ok(d) } catch (e) { }
+      if (ok) { res.textContent = "Correct! " + (cur < CH.length - 1 ? "Try the next challenge." : "That's all of them."); res.className = "ok"; if (cur > 0) { done.add(cur); try { localStorage.setItem("hg-done", JSON.stringify([...done])) } catch (e) { } } const c = cur; chips2(); chs.children[c].setAttribute("aria-pressed", true) }
+      else { res.textContent = "Not yet. " + CH[cur].hint; res.className = "no" }
+    };
+    document.getElementById("rst").onclick = () => { ed.value = CH[cur].start; res.textContent = ""; run() };
+    document.getElementById("clr").onclick = () => { ed.value = ""; res.textContent = ""; run(); ed.focus() };
+    ed.oninput = run;
+    list.addEventListener("click", e => { const b = e.target.closest(".try"); if (!b) return; pick(0); ed.value = D[b.dataset.i].e; run(); go("practice") });
+    chips2(); pick(0);
+    const KD = [
+      ["h1", "Big title", "The biggest heading, like the name on a book cover.", "<h1>My big title</h1>"],
+      ["p", "Paragraph", "A block of normal words.", "<p>Dogs are great.</p>"],
+      ["strong", "Bold", "Makes words heavy and important.", "<p>This is <strong>very</strong> important.</p>"],
+      ["a", "Link", "Takes you to another page when you click it. The href says where.", '<a href="https://example.com">Click me</a>'],
+      ["ul", "List", "A bullet list. Each item is an li.", "<ul><li>Apples</li><li>Bananas</li></ul>"],
+      ["button", "Button", "Something you can press.", "<button>Press me</button>"]];
+    const kt = document.getElementById("kt"), kd = document.getElementById("kd");
+    KD.forEach((k, i) => { const b = document.createElement("button"); b.className = "chip"; b.textContent = "<" + k[0] + ">"; b.onclick = () => { [...kt.children].forEach(x => x.setAttribute("aria-pressed", x === b)); kd.innerHTML = `<h3>${esc("<" + k[0] + ">")} ${k[1]}</h3><p style="margin:0">${k[2]}</p><pre>${esc(k[3])}</pre><div class="demo">${k[3]}</div>` }; kt.appendChild(b) });
+    kt.children[0].click();
+    const B = { c: "#ffe08a", e: "🐶" }, kc = document.getElementById("kc"), kp = document.getElementById("kp"), km = document.getElementById("km");
+    const $ = i => document.getElementById(i);
+    function gen() {
+      const fav = $("b3").value.split(",").map(x => x.trim()).filter(Boolean).map(x => "      <li>" + esc(x) + "</li>").join("\n");
+      const url = $("b5").value.trim(), ok = /^https?:\/\//i.test(url);
+      const about = esc($("b2").value.trim()), title = esc($("b1").value.trim());
+      const parts = [
+        "    \x3c!-- The big title -->\n    <h1>" + B.e + " " + title + "</h1>",
+        about && "    \x3c!-- A paragraph -->\n    <p>" + about + "</p>",
+        fav && "    \x3c!-- A list of my favourite things -->\n    <h2>My favourite things</h2>\n    <ul>\n" + fav + "\n    </ul>",
+        ok && $("b4").value.trim() && "    \x3c!-- A link -->\n    <p><a href=\"" + esc(url) + "\">" + esc($("b4").value.trim()) + "</a></p>"].filter(Boolean).join("\n\n");
+      kc.value = `<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>${title}</title>
+    <style>
+      body { background: ${B.c}; font-family: sans-serif; text-align: center; padding: 20px; }
+      ul { display: inline-block; text-align: left; }
+    </style>
+  </head>
+  <body>
+${parts}
+  </body>
+</html>
+`;
+      kp.srcdoc = '<base target="_blank">' + kc.value
+    }
+    [["#ffe08a", "Yellow"], ["#bde0fe", "Blue"], ["#c7f9cc", "Green"], ["#ffc8dd", "Pink"], ["#e0c3fc", "Purple"]].forEach(([c, n]) => { const b = document.createElement("button"); b.className = "sw"; b.style.background = c; b.setAttribute("aria-label", n); b.setAttribute("aria-pressed", c === B.c); b.onclick = () => { B.c = c;[...$("bc").children].forEach(x => x.setAttribute("aria-pressed", x === b)); gen() }; $("bc").appendChild(b) });
+    ["🐶", "🐱", "🚀", "⚽", "🎨", "🦄"].forEach(e => { const b = document.createElement("button"); b.className = "em"; b.textContent = e; b.setAttribute("aria-label", "Picture " + e); b.setAttribute("aria-pressed", e === B.e); b.onclick = () => { B.e = e;[...$("be").children].forEach(x => x.setAttribute("aria-pressed", x === b)); gen() }; $("be").appendChild(b) });
+    ["b1", "b2", "b3", "b4", "b5"].forEach(i => $(i).oninput = gen);
+    $("kcopy").onclick = async () => { try { await navigator.clipboard.writeText(kc.value); km.textContent = "Copied!" } catch (e) { kc.select(); km.textContent = "Press Ctrl+C (or Cmd+C on a Mac) to copy." } };
+    $("kedit").onclick = () => { pick(0); ed.value = kc.value; run(); go("practice") };
+    gen();
+
+  </script>
+</body>
+
+</html>
